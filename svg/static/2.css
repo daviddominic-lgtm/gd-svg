@@ -1,0 +1,2 @@
+#gdTabBtn{position:fixed;left:calc(10px + var(--gd-l));top:calc(10px + var(--gd-t));z-index:30;width:42px;height:42px;border-radius:50%;border:1px solid #555;background:rgba(10,10,10,.55);color:#eee;font:14px/1 monospace;display:none;padding:0;touch-action:manipulation;}
+@media (pointer:coarse){#gdTabBtn.on{display:block;}}

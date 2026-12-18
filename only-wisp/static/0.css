@@ -1,0 +1,19 @@
+/* ---- mobile layout: safe areas, dynamic viewport, no pull-to-refresh ----
+   Phones report their usable area with env(safe-area-inset-*), and the visible
+   height changes while the URL bar collapses. Using 100dvh + those insets keeps
+   the frame from jumping or drawing under the notch/gesture bar. */
+html,body{overscroll-behavior:none;overscroll-behavior-y:none;}
+body{position:fixed;inset:0;width:100%;height:100dvh;-webkit-tap-highlight-color:transparent;}
+:root{
+  --gd-t:env(safe-area-inset-top,0px);
+  --gd-r:env(safe-area-inset-right,0px);
+  --gd-b:env(safe-area-inset-bottom,0px);
+  --gd-l:env(safe-area-inset-left,0px);
+}
+#app{height:100dvh;box-sizing:border-box;padding:var(--gd-t) var(--gd-r) var(--gd-b) var(--gd-l);}
+#stage canvas{
+  width:min(calc(100vw - var(--gd-l) - var(--gd-r)),calc((100dvh - var(--gd-t) - var(--gd-b))*16/9));
+  height:min(calc(100dvh - var(--gd-t) - var(--gd-b)),calc((100vw - var(--gd-l) - var(--gd-r))*9/16));
+}
+button,input,textarea{touch-action:manipulation;}
+*{-webkit-tap-highlight-color:transparent;}
